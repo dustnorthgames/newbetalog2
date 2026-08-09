@@ -1,0 +1,2 @@
+Urban Reign prototype code generated for the user to modify and test.
+You may use, edit and redistribute this generated project. Third-party CDN libraries retain their own licenses.

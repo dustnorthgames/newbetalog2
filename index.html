@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Urban Reign — Open World Prototype</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="loading">
+    <div class="loader-card">
+      <div class="eyebrow">OUTLAW INTERACTIVE TEST BUILD</div>
+      <h1>URBAN REIGN</h1>
+      <p>Generating city, roads, NPCs, traffic, weather and missions…</p>
+      <div class="bar"><span></span></div>
+
+      <button id="skipLoading">ENTER GAME</button>
+      <small>Press SPACE to skip</small>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="wanted" class="glass stars">☆☆☆☆☆</div>
+    <div id="missionBox" class="glass hidden">
+      <div class="eyebrow">MISSION</div>
+      <b id="missionTitle">Welcome</b>
+      <div id="missionObjective">Explore the city</div>
+    </div>
+
+    <div id="status" class="glass">
+      <div><span class="label">HEALTH</span><div class="meter"><i id="healthBar"></i></div></div>
+      <div><span class="label">ARMOUR</span><div class="meter armour"><i id="armourBar"></i></div></div>
+      <div class="cash" id="cash">$2,500</div>
+    </div>
+
+    <div id="speedo" class="glass hidden">
+      <span id="speed">0</span><small> MPH</small>
+    </div>
+
+    <canvas id="minimap" width="220" height="220"></canvas>
+
+    <div id="hint" class="glass">WASD move • Shift sprint • E interact • F vehicle • M map • P phone • C character</div>
+    <div id="toast" class="glass hidden"></div>
+  </div>
+
+  <div id="phone" class="phone hidden">
+    <div class="phone-notch"></div>
+    <div class="phone-top"><span id="phoneTime">12:00</span><span>◉ ◔ ▰</span></div>
+    <div class="phone-screen">
+      <div class="phone-title">ReignOS</div>
+      <div class="apps">
+        <button data-app="contacts">👤<span>Contacts</span></button>
+        <button data-app="messages">💬<span>Messages</span></button>
+        <button data-app="camera">📷<span>Camera</span></button>
+        <button data-app="internet">🌐<span>Internet</span></button>
+        <button data-app="missions">⭐<span>Jobs</span></button>
+        <button data-app="bank">💳<span>Bank</span></button>
+      </div>
+      <div id="phoneApp" class="phone-app hidden"></div>
+    </div>
+    <button id="phoneHome">●</button>
+  </div>
+
+  <div id="mapOverlay" class="overlay hidden">
+    <div class="panel glass">
+      <div class="panel-head"><h2>City Map</h2><button id="closeMap">✕</button></div>
+      <canvas id="bigMap" width="900" height="650"></canvas>
+      <p>Click anywhere to place a GPS waypoint.</p>
+    </div>
+  </div>
+
+  <div id="shopOverlay" class="overlay hidden">
+    <div class="panel glass shop">
+      <div class="panel-head"><h2 id="shopName">Shop</h2><button id="closeShop">✕</button></div>
+      <div id="shopItems"></div>
+    </div>
+  </div>
+
+  <div id="characterWheel" class="wheel hidden">
+    <button data-char="0">JAX<br><small>Driver</small></button>
+    <button data-char="1">MAYA<br><small>Hacker</small></button>
+    <button data-char="2">ELI<br><small>Muscle</small></button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
